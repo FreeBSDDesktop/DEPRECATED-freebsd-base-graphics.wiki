@@ -6,6 +6,12 @@ If it's not doing software rendering (i.e. you haven't added yourself to the vid
 ### I see artifacts, how do I fix?
 On many systems this has yet to be resolved. However, when it's stable usually SNA will reduce / eliminate any artifacts seen with UXA.
 
+### X hangs on my Skylake at startup.
+Known issue. I'm not sure what the underlying problem is yet. UXA works very well.
+
+### I have terrible artifacts on my Haswell.
+If you're using UXA this is a known issue. Use SNA it works very well for almost everyone.
+
 ### How can I help?
 Test as many different workloads as you can on as many different systems as you can. If you're feeling ambitious, you can do more targeted regression testing of the driver by getting the intel gpu tools to build on FreeBSD. See the following [mailing list post](https://lists.x.org/archives/xorg-announce/2016-March/002679.html).
 
