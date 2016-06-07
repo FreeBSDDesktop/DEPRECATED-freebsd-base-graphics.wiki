@@ -1,2 +1,19 @@
 # Welcome to FreeBSD Desktop
 ### Providing better kernel support for desktop users
+
+### Testing i915kms Driver
+As of now a majority of the work being done for FreeBSDDesktop is to bring the linuxkbi compatibility layer in sync with more recent Linux kernels (currently 4.4.6).  The i915kms graphics driver is being used to push this effort.  Matt Macy has made disk images available that are suitable for testing this work at the following URL:
+
+[http://www.bsddesktop.com/images/](http://www.bsddesktop.com/images/)
+
+To make use of this image you need to do the following:
+
+1. Download latest cftdisk image and uncompress it.
+2. "dd" the disk image to a USB drive that is at least 16GB in size like so:
+
+`  $ dd if=/path/to/cftdisk.img of=/dev/da0 bs=1m` 
+
+3. Boot the disk image.  You can login as root (with no password) or as joeuser with "joeuser" as default password.
+4. If i915kms module has not loaded you can load it like so:
+
+` # kldload i915kms`
