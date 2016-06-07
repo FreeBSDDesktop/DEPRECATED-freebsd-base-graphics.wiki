@@ -35,3 +35,22 @@ Finally, if you are testing the latest CFT image there should be a file named "/
     EndSection
 
 At this point you should be able to test Xorg by running "startx" from the console.
+
+
+***
+
+### Common configuration issues:
+
+1. Ensure the user launching Xorg is a member of the "video" group, otherwise you will not have access to /dev/drm/ devices.
+2. Useful sysctl knobs to ensure you can capture a kernel panic:
+
+```
+    dev.drm.drm_debug_persist=1
+    debug.debugger_on_panic=0
+    # set this if you are trying to debug attaching the i915kms driver
+    # it will generate copious amounts of logging data for 10mins
+    # dev.drm.drm_debug=-1
+```
+
+
+
