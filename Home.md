@@ -26,10 +26,12 @@ Install the driver like so:
 
 ` # pkg install -f ./xf86-video-intel-2.99.917.20160417.txz`
 
-Finally, if you are testing the latest CFT image there should be a file named "/etc/X11/xorg.conf.d/20-intel.conf".  If you are installing this on your local disk you can enable the Intel driver like so:
+Finally, if you are testing the latest CFT image there should be a file named "/etc/X11/xorg.conf.d/20-intel.conf" which is suitable for testing.  If you are installing this on your local disk you can enable the Intel driver like so:
 
     Section "Device"
          Option     "AccelMethod"                "sna"
          Identifier  "Card0"
          Driver      "intel"
     EndSection
+
+At this point you should be able to test Xorg by running "startx" from the console.
