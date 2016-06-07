@@ -17,3 +17,19 @@ To make use of this image you need to do the following:
 4. If i915kms module has not loaded you can load it like so:
 
 ` # kldload i915kms`
+
+At this point you should now have a system with i915 KMS and DRI2 kernel modules loaded.  You can now test Xorg using the latest Intel graphics driver.  Use the latest xf86-video-intel driver at the following URL since the version in ports is quite out of date currently:
+
+[http://www.bsddesktop.com/images/xf86-video-intel-2.99.917.20160417.txz](http://www.bsddesktop.com/images/xf86-video-intel-2.99.917.20160417.txz)
+
+Install the driver like so:
+
+` # pkg install -f ./xf86-video-intel-2.99.917.20160417.txz`
+
+Finally, if you are testing the latest CFT image there should be a file named "/etc/X11/xorg.conf.d/20-intel.conf".  If you are installing this on your local disk you can enable the Intel driver like so:
+
+    Section "Device"
+         Option     "AccelMethod"                "sna"
+         Identifier  "Card0"
+         Driver      "intel"
+    EndSection
