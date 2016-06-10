@@ -17,9 +17,9 @@ On newer hardware you will want to install a newer ddx and Xorg. These can be fo
 
 git clone https://github.com/freebsd/freebsd-ports-graphics -b xserver-next
 
-You will need to build xorg-server and all the corresponding dependencies. It's probably easiest using poudriere to build packages from these once and then install them on all of your systems. 
+You will need to build xorg-server and all the corresponding dependencies. The xorg-server ABI has changed so all xf86-* ports need to be rebuilt.
 
-The use of poudriere is beyond the scope of a wiki for graphics drivers.
+It's probably easiest using poudriere to build packages from these once and then install them on all of your systems. The use of poudriere is beyond the scope of a wiki for graphics drivers.
 
 ### Triaging Panics
 
