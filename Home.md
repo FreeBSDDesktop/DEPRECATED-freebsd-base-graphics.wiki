@@ -23,7 +23,7 @@ It's probably easiest using poudriere to build packages from these once and then
 
 ### Triaging Panics
 
-The version of GDB in FreeBSD's src tree dates back to 2004. It was the last release before it switched to GPLv3. Consequently, by default everything in the src tree is built with DWARF2 - which is a rather lossy debug format in the presence of any optimization. To improve the situation somewhat one can install gdb from ports (just "pkg install gdb") and change the build defaults:
+The version of GDB in FreeBSD's src tree dates back to 2004. 6.1.1 was the last release before GDB switched to GPLv3. Consequently, by default everything in the src tree is built with DWARF2 - which is a rather lossy debug format in the presence of any optimization. To improve the situation somewhat one can install gdb from ports (just "pkg install gdb") and change the build defaults:
 
 ```
 diff --git a/sys/conf/kern.mk b/sys/conf/kern.mk
