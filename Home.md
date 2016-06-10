@@ -1,7 +1,28 @@
 # Welcome to FreeBSD Desktop
 ### Providing better kernel support for desktop users
 
-### Testing i915kms Driver
+### Building From Scratch
+
+Clone the drm-next-4.6 branch from the freebsd-base-graphics repo:
+
+git clone https://github.com/FreeBSDDesktop/freebsd-base-graphics.git -b drm-next-4.6
+
+export MAKEOBJDIRPREFIX=<path to build directory>; make -j<ncpus> buildkernel -s; su; make -j10 installkernel -s; shutdown -r now
+
+**NB:** Note that driver support requires changes to sys which have yet to be committed and thus will not work with a stock kernel from HEAD.
+
+The 2.21.15 xf86-video-intel from ports dates back to Haswell and will not support full acceleration on Broadwell and Skylake processors.
+
+On newer hardware you will want to install a newer ddx and Xorg. These can be found in the xserver-next branch in the freebsd ports graphics repo:
+
+git clone https://github.com/freebsd/freebsd-ports-graphics -b xserver-next
+
+You will need to build xorg-server and all the corresponding dependencies. It's probably easiest using poudriere to build packages from these once and then install them on all of your systems. 
+
+The use of poudriere is beyond the scope of a wiki for graphics drivers.
+
+
+### Testing i915kms Driver Using a Pre-Built Image
 As of now a majority of the work being done for FreeBSDDesktop is to bring the linuxkbi compatibility layer in sync with more recent Linux kernels (currently 4.4.6).  The i915kms graphics driver is being used to push this effort.  Matt Macy has made disk images available that are suitable for testing this work at the following URL:
 
 [http://www.bsddesktop.com/images/](http://www.bsddesktop.com/images/)
@@ -57,6 +78,5 @@ debug.debugger_on_panic=0
 3. set vblank_mode=0 when testing glxgears like so:
 
 `    $ export vblank_mode=0 && glxgears`
-
 
 
