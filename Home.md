@@ -21,6 +21,30 @@ You will need to build xorg-server and all the corresponding dependencies. It's 
 
 The use of poudriere is beyond the scope of a wiki for graphics drivers.
 
+### Triaging Panics
+
+The version of GDB in FreeBSD's src tree dates back to 2004. It was the last release before it switched to GPLv3. Consequently, by default everything in the src tree is built with DWARF2 - which is a rather lossy debug format in the presence of any optimization. To improve the situation somewhat one can install gdb from ports (just "pkg install gdb") and change the build defaults:
+
+```
+diff --git a/sys/conf/kern.mk b/sys/conf/kern.mk
+index f561f8a..5349b37 100644
+--- a/sys/conf/kern.mk
++++ b/sys/conf/kern.mk
+@@ -198,7 +198,7 @@ CFLAGS+=    -fstack-protector
+ # but critical for these newer versions.
+ #
+ .if ${CFLAGS:M-g} != "" && ${CFLAGS:M-gdwarf*} == ""
+-CFLAGS+=       -gdwarf-2
++CFLAGS+=       -gdwarf-4 -ggdb3
+ .endif
+ 
+ CFLAGS+= ${CWARNFLAGS} ${CWARNFLAGS.${.IMPSRC:T}}
+```
+One can invoke the kgdb from ports as follows:
+
+`kgdb711 /boot/kernel/kernel /var/crash/vmcore.last`
+
+
 
 ### Testing i915kms Driver Using a Pre-Built Image
 As of now a majority of the work being done for FreeBSDDesktop is to bring the linuxkbi compatibility layer in sync with more recent Linux kernels (currently 4.4.6).  The i915kms graphics driver is being used to push this effort.  Matt Macy has made disk images available that are suitable for testing this work at the following URL:
