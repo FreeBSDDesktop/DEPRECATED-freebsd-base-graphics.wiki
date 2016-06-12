@@ -99,7 +99,13 @@ debug.debugger_on_panic=0
 # dev.drm.drm_debug=-1
 ```
 
-3. set vblank_mode=0 when testing glxgears like so:
+3. This should also help you catch a core for analysis as well.  Set the following in /boot/loader.conf
+
+```
+dev.drm.skip_ddb="1"
+```
+
+4. set vblank_mode=0 when testing glxgears like so:
 
 `    $ export vblank_mode=0 && glxgears`
 
