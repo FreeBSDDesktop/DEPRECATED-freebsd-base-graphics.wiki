@@ -19,7 +19,11 @@ git clone https://github.com/freebsd/freebsd-ports-graphics -b xserver-next
 
 You will need to build xorg-server and all the corresponding dependencies. The xorg-server ABI has changed so all xf86-* ports need to be rebuilt.
 
-It's probably easiest using poudriere to build packages from these once and then install them on all of your systems. The use of poudriere is beyond the scope of a wiki for graphics drivers.
+It's probably easiest using poudriere to build packages from these once and then install them on all of your systems. The use of poudriere is beyond the scope of a wiki for graphics drivers.  Having said that, configuring poudriere like so should enable you to build against the appropriate branch:
+
+1) set "GIT_URL=git://github.com/freebsd/freebsd-ports-graphics" in poudriere.conf
+
+2) issue this poudriere command to checkout the appropriate branch: "poudriere ports -c -m git -B xserver-next -p xserver-next"
 
 ### Triaging Panics
 
