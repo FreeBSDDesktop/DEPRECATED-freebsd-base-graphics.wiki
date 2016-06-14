@@ -5,9 +5,15 @@
 
 Clone the drm-next-4.6 branch from the freebsd-base-graphics repo:
 
-git clone https://github.com/FreeBSDDesktop/freebsd-base-graphics.git -b drm-next-4.6
+    git clone https://github.com/FreeBSDDesktop/freebsd-base-graphics.git -b drm-next-4.6
 
-export MAKEOBJDIRPREFIX=<path to build directory>; make -j<ncpus> buildkernel -s; su; make -j10 installkernel -s; shutdown -r now
+Build:
+
+```
+export MAKEOBJDIRPREFIX=<path to build directory>
+make -j<ncpus> buildkernel -s
+su; make -j10 installkernel -s; shutdown -r now
+```
 
 **NB:** Note that driver support requires changes to sys which have yet to be committed and thus will not work with a stock kernel from HEAD.
 
