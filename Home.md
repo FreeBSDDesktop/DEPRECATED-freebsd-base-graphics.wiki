@@ -66,12 +66,12 @@ To make use of this image you need to do the following:
 1. Download latest cftdisk image and uncompress it.
 2. "dd" the disk image to a USB drive that is at least 16GB in size like so:
 
-`  $ dd if=/path/to/cftdisk.img of=/dev/da0 bs=1m` 
+    `$ dd if=/path/to/cftdisk.img of=/dev/da0 bs=1m` 
 
 3. Boot the disk image.  You can login as root (with no password) or as joeuser with "joeuser" as default password.
 4. If i915kms module has not loaded you can load it like so:
 
-` # kldload i915kms`
+    ` # kldload i915kms`
 
 At this point you should now have a system with i915 KMS and DRI2 kernel modules loaded.  You can now test Xorg using the latest Intel graphics driver.  Use the latest xf86-video-intel driver at the following URL since the version in ports is quite out of date currently:
 
@@ -79,7 +79,7 @@ At this point you should now have a system with i915 KMS and DRI2 kernel modules
 
 Install the driver like so:
 
-` # pkg install -f ./xf86-video-intel-2.99.917.20160417.txz`
+`# pkg install -f ./xf86-video-intel-2.99.917.20160417.txz`
 
 Finally, if you are testing the latest CFT image there should be a file named "/etc/X11/xorg.conf.d/20-intel.conf" which is suitable for testing.  If you are installing this on your local disk you can enable the Intel driver like so:
 
