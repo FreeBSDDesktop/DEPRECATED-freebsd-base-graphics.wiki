@@ -96,31 +96,29 @@ At this point you should be able to test Xorg by running "startx" from the conso
 
 ### Common configuration issues:
 
-1. Ensure the user launching Xorg is a member of the "video" group, otherwise you will not have access to /dev/drm/ 
+1. Ensure the user launching Xorg is a member of the `video` group, otherwise you will not have access to /dev/drm/ 
 devices.
 
-2. A useful sysctl knobs to increase the likelihood that you can capture a kernel panic:
-```
-debug.debugger_on_panic=0
-```
-Reliably transitioning to ddb in a panic caused by a driver bug is not something one can count on.
+2. This sysctl knob will increase the likelihood that you can capture a kernel panic.  This is because reliably transitioning to ddb in a panic caused by a driver bug is not something one can count on:
+
+    `debug.debugger_on_panic=0`
+
+
 3. This should also help you catch a core for analysis as well.  Set the following in /boot/loader.conf
 
-```
-dev.drm.skip_ddb="1"
-```
-4. The following can be useful for providing context and can be set in loader.conf to ensure debug output remains enabled:
-```
-dev.drm.drm_debug_persist=1
-```
-The one problem with it is that debug output will slow things down enough to mask many problems.
+    `dev.drm.skip_ddb="1"`
+
+4. The following can be useful for providing context and can be set in loader.conf to ensure debug output remains enabled  The one problem with it is that debug output will slow things down enough to mask many problems.:
+
+    `dev.drm.drm_debug_persist=1`
+
 5. This can be changed at run-time. -1 is equivalent to setting all the debug flags.
 
-```
-# dev.drm.drm_debug=-1
-```
+    `dev.drm.drm_debug=-1`
+
+
 6. set vblank_mode=0 when testing glxgears like so:
 
-`    $ export vblank_mode=0 && glxgears`
+    `$ export vblank_mode=0 && glxgears`
 
 
