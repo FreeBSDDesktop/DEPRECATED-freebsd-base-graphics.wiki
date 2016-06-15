@@ -31,6 +31,9 @@ It's probably easiest using poudriere to build packages from these once and then
 
 2) issue this poudriere command to checkout the appropriate branch: "poudriere ports -c -m git -B xserver-next -p xserver-next"
 
+
+***
+
 ### Triaging Panics
 
 The version of GDB in FreeBSD's src tree dates back to 2004. 6.1.1 was the last release before GDB switched to GPLv3. Consequently, by default everything in the src tree is built with DWARF2 - which is a rather lossy debug format in the presence of any optimization. To improve the situation somewhat one can install gdb from ports (just "pkg install gdb") and change the build defaults:
@@ -54,6 +57,8 @@ One can invoke the kgdb from ports as follows:
 
 `kgdb711 /boot/kernel/kernel /var/crash/vmcore.last`
 
+
+***
 
 
 ### Testing i915kms Driver Using a Pre-Built Image
@@ -90,6 +95,20 @@ Finally, if you are testing the latest CFT image there should be a file named "/
     EndSection
 
 At this point you should be able to test Xorg by running "startx" from the console.
+
+
+***
+
+### Reporting Problems
+
+1. First make sure you check the section bellow titled `Common configuration issues` to make sure you have configurd your environment correctly.
+
+2. Check for pre-existing issues that match you problem here: [Issues](https://github.com/FreeBSDDesktop/freebsd-base-graphics/issues)
+
+3. If you do not see an existing issue please provide a **descriptive** but report via this repos [Issues] (https://github.com/FreeBSDDesktop/freebsd-base-graphics/issues) portal.
+    * Ensure you provide the output of `uname -a` as well as your hardware architecture via the output of `sysctl hw.model`
+
+4. Attach any pertinent backtraces or log files as documented above in the "Triaging Panics" section.
 
 
 ***
