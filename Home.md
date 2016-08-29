@@ -1,7 +1,7 @@
 # Welcome to FreeBSD Desktop
 ### Providing better kernel support for desktop users
 
-### Building From Scratch
+### Building Kernel From Scratch
 
 Clone the drm-next-4.6 branch from the freebsd-base-graphics repo:
 
@@ -17,9 +17,18 @@ su; make -j10 installkernel -s; shutdown -r now
 
 **NB:** Note that driver support requires changes to sys which have yet to be committed and thus will not work with a stock kernel from HEAD.
 
+***
+
+### Installing Required Userland Components
+
+
 The 2.21.15 xf86-video-intel from ports dates back to Haswell and will not support full acceleration on Broadwell and Skylake processors.
 
-On newer hardware you will want to install a newer ddx and Xorg. You have two options to fulfill these requirements.  There is a pkg repository available at the following co-ordinates, which has prebuild binaries of the Xorg code that is suitable for the drm-next branch:
+On newer hardware you will want to install a newer ddx and Xorg. You have two options to fulfill these requirements, prebuilt binary packages or locally build packages from source.  
+
+#### Using Binary Packages
+
+There is a pkg repository available at the following co-ordinates, which has prebuild binaries of the Xorg code that is suitable for the drm-next branch:
 
 ```
 FreeBSD-ports: {
@@ -39,6 +48,8 @@ $ pkg install -r FreeBSD-ports xorg xf86-video-intel xfce
 ```
 
 This should install all of the needed Xorg and XFCE packages as well as the updated Intel driver for Xorg, allowing you to use the new i915kms kernel driver.
+
+#### Building From Source
 
 Alternatively you can build from source using the code in the xserver-next branch located in the freebsd ports graphics repo here:
 
