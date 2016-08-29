@@ -41,13 +41,13 @@ Place this configuration file at the following location:
 
 `/usr/local/etc/pkg/repos/FreeBSD-ports.conf`
 
-Then install the required packages as well as the XFCE4 desktop environment you could execute this command:
+Then you could install the required packages as well as the XFCE4 desktop environment by executing the following command:
 
 ```
 $ pkg install -r FreeBSD-ports xorg xf86-video-intel xfce
 ```
 
-This should install all of the needed Xorg and XFCE packages as well as the updated Intel driver for Xorg, allowing you to use the new i915kms kernel driver.
+This should install all of the needed Xorg and XFCE packages as well as the updated Intel driver for Xorg, allowing you to use the new i915kms kernel driver.  It is highly recommended that you install packages using the "-r FreeBSD-ports" switch as this will ensure you are installing the correct binaries.
 
 #### Building From Source
 
