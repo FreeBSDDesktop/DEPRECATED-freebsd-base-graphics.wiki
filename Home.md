@@ -5,7 +5,7 @@
 
 Clone the drm-next-4.6 branch from the freebsd-base-graphics repo:
 
-    git clone https://github.com/FreeBSDDesktop/freebsd-base-graphics.git -b drm-next-4.6
+`    git clone https://github.com/FreeBSDDesktop/freebsd-base-graphics.git -b drm-next-4.6`
 
 Build:
 
@@ -19,9 +19,30 @@ su; make -j10 installkernel -s; shutdown -r now
 
 The 2.21.15 xf86-video-intel from ports dates back to Haswell and will not support full acceleration on Broadwell and Skylake processors.
 
-On newer hardware you will want to install a newer ddx and Xorg. These can be found in the xserver-next branch in the freebsd ports graphics repo:
+On newer hardware you will want to install a newer ddx and Xorg. You have two options to fulfill these requirements.  There is a pkg repository available at the following co-ordinates, which has prebuild binaries of the Xorg code that is suitable for the drm-next branch:
 
-git clone https://github.com/freebsd/freebsd-ports-graphics -b xserver-next
+```
+FreeBSD-ports: {
+  url: "http://www.bsddesktop.com/images/120amd64-ports-graphics-xserver-mesa-next/"
+  enabled: yes
+}
+```
+
+Place this configuration file at the following location:
+
+`/usr/local/etc/pkg/repos/FreeBSD-ports.conf`
+
+Then install the required packages as well as the XFCE4 desktop environment you could execute this command:
+
+```
+$ pkg install -r FreeBSD-ports xorg xf86-video-intel xfce
+```
+
+This should install all of the needed Xorg and XFCE packages as well as the updated Intel driver for Xorg, allowing you to use the new i915kms kernel driver.
+
+Alternatively you can build from source using the code in the xserver-next branch located in the freebsd ports graphics repo here:
+
+`git clone https://github.com/freebsd/freebsd-ports-graphics -b xserver-next`
 
 You will need to build xorg-server and all the corresponding dependencies. The xorg-server ABI has changed so all xf86-* ports need to be rebuilt.
 
