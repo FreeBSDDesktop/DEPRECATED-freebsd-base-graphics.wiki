@@ -1,6 +1,8 @@
 ### Keyboard input is slow...
 Frame buffer compression does not work well on all hardware. It can be disabled by setting
-`compat.linuxkpi.enable_fbc=0`
+`compat.linuxkpi.enable_fbc=0` 
+
+If that doesn't work, try switching to UXA. If keyboard input is still slow after making those two changes open an issue.
 
 ### Glxgears only reports 20 frames!
 If it's not doing software rendering (i.e. you haven't added yourself to the video group), you need to disable synchronization with screen refresh. You can usually do it as follows:
