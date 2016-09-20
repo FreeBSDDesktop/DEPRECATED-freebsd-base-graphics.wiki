@@ -5,11 +5,11 @@
 
 To run the code in this repository you will need to ensure that your system is tracking FreeBSD-CURRENT.  The best way to ensure your system is compatible is to clone this repository and then build/install the FreeBSD "world" from this repository.
 
-First, you will need to clone the drm-next-4.6 branch from the freebsd-base-graphics repo:
+First, you will need to clone the drm-next-4.7 branch from the freebsd-base-graphics repo.  _N.B. the drm-next branch tracks upstream but is not guaranteed to work at any point in time, as such Intel GPU users should track the drm-next-4.7 branch_:
 
-`    git clone https://github.com/FreeBSDDesktop/freebsd-base-graphics.git -b drm-next-4.6`
+`    git clone https://github.com/FreeBSDDesktop/freebsd-base-graphics.git -b drm-next-4.7`
 
-Then if this is the first time you are running code from this repository you will need to build/install the FreeBSD world.  The best guide to doing this is here: [https://www.freebsd.org/doc/handbook/makeworld.html](https://www.freebsd.org/doc/handbook/makeworld.html).
+Then, if this is the first time you are running code from this repository, you will need to build/install the FreeBSD world.  The best guide to doing this is here: [https://www.freebsd.org/doc/handbook/makeworld.html](https://www.freebsd.org/doc/handbook/makeworld.html).
 
 Once you have a userland and kernel that are in sync from this repository you can test out new commits by simply building the new kernel like so:
 
