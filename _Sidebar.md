@@ -1,4 +1,4 @@
-- [Front Page](#welcome-to-freebsd-desktop)
+- [Front Page](https://github.com/FreeBSDDesktop/freebsd-base-graphics/wiki)
     + [Background] (#background)
     + [Building Kernel From Scratch](#building-kernel-from-scratch)
     + [Loading Kernel Module](#loading-kernel-module)
