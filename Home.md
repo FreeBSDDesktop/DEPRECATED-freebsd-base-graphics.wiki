@@ -1,6 +1,3 @@
-# Welcome to FreeBSD Desktop
-### Providing better kernel support for desktop users
-
 - [Welcome to FreeBSD Desktop](#welcome-to-freebsd-desktop)
     + [Providing better kernel support for desktop users](#providing-better-kernel-support-for-desktop-users)
     + [Building Kernel From Scratch](#building-kernel-from-scratch)
@@ -12,8 +9,12 @@
     + [Reporting Problems](#reporting-problems)
     + [Common configuration issues:](#common-configuration-issues-)
 
-<tiny><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></tiny>
+<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents courtesy of markdown-toc</a></i></small>
 
+# Welcome to FreeBSD Desktop
+### Providing better kernel support for desktop users
+
+This wiki will walk you through enabling newer Intel i915 based GPU's on FreeBSD.  This code is currently a fork of FreeBSD-CURRENT and has brought Linux KBI compatibility inline with the current Linux-4.7 Kernel.  Support for Haswell and newer Intel supports is working, and bug reports and testing are highly encouraged.
 
 ### Building Kernel From Scratch
 
@@ -189,5 +190,4 @@ devices.
 6. set vblank_mode=0 when testing glxgears like so:
 
     `$ export vblank_mode=0 && glxgears`
-
 
