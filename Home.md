@@ -19,18 +19,28 @@ First, you will need to clone the drm-next-4.7 branch from the freebsd-base-grap
 `    git clone https://github.com/FreeBSDDesktop/freebsd-base-graphics.git -b drm-next-4.7`
 
 
-You can follow the instructions in the Handbook located here https://www.freebsd.org/doc/handbook/makeworld.html](https://www.freebsd.org/doc/handbook/makeworld.html) for building and installing your new world and kernel.
-
-One common shortcut is if you only want to test updates to the kernel module you can just rebuild the kernel like this:
+You can follow the instructions in the Handbook located [here](https://www.freebsd.org/doc/handbook/makeworld.html) for building and installing your new world and kernel.  A brief example may look like:
 
 ```
-export MAKEOBJDIRPREFIX=<path to build directory>
+cd <path to drm-next-4.7 checkout>
+make -j<ncpus> buildworld -s
 make -j<ncpus> buildkernel -s
-su; make -j10 installkernel -s; shutdown -r now
+sudo make -j<ncpus> installkernel -s
+sudo mergemaster -p -m <path to drm-next-4.7 checkout>
+sudo make installworld -s
+sudo mergemaster -m <path to drm-next-4.7 checkout>
 ```
 
-**NB:** Note that driver support requires changes to sys which have yet to be committed and thus will not work with a stock kernel from HEAD.
+***
 
+### Loading Kernel Module
+
+After building and installing the kernel from the drm-next-4.7 repository the module can be loaded in multiple ways.  After X has been installed you can run "starx" and Xorg will take care of loading the i915kms.ko.  Alternatively you can append the following to rc.conf:
+
+```
+kld_list="i915kms"
+```
+It is also possible to load the module via /boot/loader.conf this is necessary, and is most likely slower than the methods mentioned above.
 ***
 
 ### Installing Required Userland Components
