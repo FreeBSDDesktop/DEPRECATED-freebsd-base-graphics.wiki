@@ -18,7 +18,7 @@ This wiki will walk you through enabling newer Intel i915 based GPU's on FreeBSD
 
 ### Building Kernel From Scratch
 
-To run the code in this repository you will need to ensure that your system is tracking FreeBSD-CURRENT.  The best way to ensure your system is compatible is to clone this repository and then build/install the FreeBSD "world" from this repository.
+To run the code in this repository you will need to ensure that your system is tracking FreeBSD-CURRENT.  The best way to ensure your system is compatible is to clone [this](git@github.com:FreeBSDDesktop/freebsd-base-graphics.git) repository and then build/install the FreeBSD "world" locally.
 
 First, you will need to clone the drm-next-4.7 branch from the freebsd-base-graphics repo.  _N.B. the drm-next branch tracks upstream but is not guaranteed to work at any point in time, as such Intel GPU users should track the drm-next-4.7 branch_:
 
