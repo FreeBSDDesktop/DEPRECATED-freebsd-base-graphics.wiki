@@ -1,13 +1,20 @@
 # Welcome to FreeBSD Desktop
 ### Providing better kernel support for desktop users
 
+#### Background
 This wiki will walk you through enabling newer Intel i915 based GPU's on FreeBSD.  This code is currently a fork of FreeBSD-CURRENT and has brought Linux KBI compatibility inline with the current Linux-4.7 Kernel.  Support for Haswell and newer Intel supports is working, and bug reports and testing are highly encouraged.
+
+There are multiple branches in this repository under active development.  While the drm-next branch tracks upstream, it is not guaranteed to work at any point in time, as such Intel GPU users should track the _drm-next-4.7_ branch.  This guide covers getting the source-code and building it on your system.
+
+Once your system is able to load the updated i915kms.ko you will need an updated Xorg server and set of drivers.  This guide also explains configuring your local system to install these updated packages, or build them yourself locally.
 
 ### Building Kernel From Scratch
 
 To run the code in this repository you will need to ensure that your system is tracking FreeBSD-CURRENT.  The best way to ensure your system is compatible is to clone [this](git@github.com:FreeBSDDesktop/freebsd-base-graphics.git) repository and then build/install the FreeBSD "world" locally.
 
-First, you will need to clone the drm-next-4.7 branch from the freebsd-base-graphics repo.  _N.B. the drm-next branch tracks upstream but is not guaranteed to work at any point in time, as such Intel GPU users should track the drm-next-4.7 branch_:
+First, you will need to clone the drm-next-4.7 branch from the freebsd-base-graphics repo.  
+
+> _N.B. the drm-next branch tracks upstream but is not guaranteed to work at any point in time, as such Intel GPU users should track the drm-next-4.7 branch_:
 
 `    git clone https://github.com/FreeBSDDesktop/freebsd-base-graphics.git -b drm-next-4.7`
 
