@@ -2,7 +2,7 @@
     + [Providing better kernel support for desktop users](#providing-better-kernel-support-for-desktop-users)
       - [Background] (#background)
     + [Building Kernel From Scratch](#building-kernel-from-scratch)
-    + [Loading Kernel Module](#loading kernel module)
+    + [Loading Kernel Module](#loading-kernel-module)
     + [Installing Required Userland Components](#installing-required-userland-components)
       - [Using Binary Packages](#using-binary-packages)
       - [Building From Source](#building-from-source)
