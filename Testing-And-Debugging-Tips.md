@@ -1,4 +1,6 @@
 ## Testing and Debugging Tips
+First - read the main [wiki](https://github.com/FreeBSDDesktop/freebsd-base-graphics/wiki).
+
 After you have successfully gotten your system up and running using the code in the drm-next-4.7 branch it will certainly be helpful to test and assist in any debugging any problems that arise.  Here is some useful information to help with this process.
 
 ### Triaging Panics
