@@ -41,6 +41,9 @@ After building and installing the kernel from the drm-next-4.7 repository the mo
 kld_list="i915kms"
 ```
 It is also possible to load the module via /boot/loader.conf this is necessary, and is most likely slower than the methods mentioned above.
+
+Another critical step is to add your local user to the video group, this will allow your user to access the critical /dev/drm devices for X to operate.
+
 ***
 
 ### Installing Required Userland Components
@@ -49,8 +52,6 @@ It is also possible to load the module via /boot/loader.conf this is necessary, 
 The 2.21.15 xf86-video-intel from ports dates back to Haswell and will not support full acceleration on Broadwell and Skylake processors.
 
 On newer hardware you will want to install a newer ddx and Xorg. You have two options to fulfill these requirements, prebuilt binary packages or locally build packages from source.
-
-Regardless of how you install the supported X binaries you will need to add your local user to the video group, this will allow your user to access the critical /dev/drm devcies for X to operate.  
 
 #### Using Binary Packages
 
