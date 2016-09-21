@@ -1,6 +1,20 @@
 # Welcome to FreeBSD Desktop
 ### Providing better kernel support for desktop users
 
+- [Welcome to FreeBSD Desktop](#welcome-to-freebsd-desktop)
+    + [Providing better kernel support for desktop users](#providing-better-kernel-support-for-desktop-users)
+    + [Building Kernel From Scratch](#building-kernel-from-scratch)
+    + [Installing Required Userland Components](#installing-required-userland-components)
+      - [Using Binary Packages](#using-binary-packages)
+      - [Building From Source](#building-from-source)
+    + [Triaging Panics](#triaging-panics)
+    + [Testing i915kms Driver Using a Pre-Built Image](#testing-i915kms-driver-using-a-pre-built-image)
+    + [Reporting Problems](#reporting-problems)
+    + [Common configuration issues:](#common-configuration-issues-)
+
+<tiny><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></tiny>
+
+
 ### Building Kernel From Scratch
 
 To run the code in this repository you will need to ensure that your system is tracking FreeBSD-CURRENT.  The best way to ensure your system is compatible is to clone this repository and then build/install the FreeBSD "world" from this repository.
