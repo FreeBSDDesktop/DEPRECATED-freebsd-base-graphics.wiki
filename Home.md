@@ -52,7 +52,7 @@ On newer hardware you will want to install a newer ddx and Xorg. You have two op
 
 #### Using Binary Packages
 
-There is a pkg repository available at the following co-ordinates, which has prebuild binaries of the Xorg code that is suitable for the drm-next branch:
+There is a pkg repository available at the following co-ordinates which has prebuilt binaries of the Xorg code that is suitable for the drm-next-4.7 branch:
 
 ```
 FreeBSD-ports: {
@@ -61,17 +61,17 @@ FreeBSD-ports: {
 }
 ```
 
-Place this configuration file at the following location:
+Disable the existing pkg repository located in /etc/pkg/FreeBSD.conf and place the above snippet here:
 
 `/usr/local/etc/pkg/repos/FreeBSD-ports.conf`
 
-Then you could install the required packages as well as the XFCE4 desktop environment by executing the following command:
+Next you could install XFCE4, for example, by executing the following command:
 
 ```
 $ pkg install -r FreeBSD-ports xorg xf86-video-intel xfce
 ```
 
-This should install all of the needed Xorg and XFCE packages as well as the updated Intel driver for Xorg, allowing you to use the new i915kms kernel driver.  It is highly recommended that you install packages using the "-r FreeBSD-ports" switch as this will ensure you are installing the correct binaries.
+This should install all of the needed Xorg and XFCE packages as well as the updated Intel driver for Xorg, allowing you to use the new i915kms kernel driver.
 
 #### Building From Source
 
