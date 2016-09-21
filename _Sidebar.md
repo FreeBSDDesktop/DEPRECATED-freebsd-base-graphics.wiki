@@ -1,5 +1,6 @@
 - [Welcome to FreeBSD Desktop](#welcome-to-freebsd-desktop)
     + [Providing better kernel support for desktop users](#providing-better-kernel-support-for-desktop-users)
+      - [Summary] (#summary)
     + [Building Kernel From Scratch](#building-kernel-from-scratch)
     + [Installing Required Userland Components](#installing-required-userland-components)
       - [Using Binary Packages](#using-binary-packages)
