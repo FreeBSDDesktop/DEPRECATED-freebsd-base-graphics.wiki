@@ -1,7 +1,7 @@
 - [Front Page](https://github.com/FreeBSDDesktop/freebsd-base-graphics/wiki)
     + [Background] (https://github.com/FreeBSDDesktop/freebsd-base-graphics/wiki#background)
     + [Building Kernel From Scratch](https://github.com/FreeBSDDesktop/freebsd-base-graphics/wiki#building-kernel-from-scratch)
-    + [Loading Kernel Module](https://github.com/FreeBSDDesktop/freebsd-base-graphics/wiki#loading-kernel-module)
+    + [Loading Module and Accessing Devices](https://github.com/FreeBSDDesktop/freebsd-base-graphics/wiki#loading-kernel-module)
     + [Installing Required Userland Components](https://github.com/FreeBSDDesktop/freebsd-base-graphics/wiki#installing-required-userland-components)
 - [Testing and Debugging](https://github.com/FreeBSDDesktop/freebsd-base-graphics/wiki/Testing-And-Debugging-Tips)
     + [Triaging Panics](https://github.com/FreeBSDDesktop/freebsd-base-graphics/wiki/Testing-And-Debugging-Tips#triaging-panics)
