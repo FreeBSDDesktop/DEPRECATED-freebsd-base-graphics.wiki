@@ -4,7 +4,6 @@
     + [Loading Module and Accessing Devices](https://github.com/FreeBSDDesktop/freebsd-base-graphics/wiki#loading-kernel-module)
     + [Installing Required Userland Components](https://github.com/FreeBSDDesktop/freebsd-base-graphics/wiki#installing-required-userland-components)
 - [Testing and Debugging](https://github.com/FreeBSDDesktop/freebsd-base-graphics/wiki/Testing-And-Debugging-Tips)
-    + [Triaging Panics](https://github.com/FreeBSDDesktop/freebsd-base-graphics/wiki/Testing-And-Debugging-Tips#triaging-panics)
     + [Testing i915kms Driver Using a Pre-Built Image](https://github.com/FreeBSDDesktop/freebsd-base-graphics/wiki/Testing-And-Debugging-Tips#testing-i915kms-driver-using-a-pre-built-image)
     + [Reporting Problems](https://github.com/FreeBSDDesktop/freebsd-base-graphics/wiki/Testing-And-Debugging-Tips#reporting-problems)
     + [Common configuration issues:](https://github.com/FreeBSDDesktop/freebsd-base-graphics/wiki/Testing-And-Debugging-Tips#common-configuration-issues-)
