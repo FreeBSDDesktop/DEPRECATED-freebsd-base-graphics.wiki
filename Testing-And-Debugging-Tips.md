@@ -3,30 +3,6 @@ First - read the main [wiki](https://github.com/FreeBSDDesktop/freebsd-base-grap
 
 After you have successfully gotten your system up and running using the code in the drm-next-4.7 branch it will certainly be helpful to test and assist in any debugging any problems that arise.  Here is some useful information to help with this process.
 
-### Triaging Panics
-
-The version of GDB in FreeBSD's src tree dates back to 2004. 6.1.1 was the last release before GDB switched to GPLv3. Consequently, by default everything in the src tree is built with DWARF2 - which is a rather lossy debug format in the presence of any optimization. To improve the situation somewhat one can install gdb from ports (just "pkg install gdb") and change the build defaults:
-
-```
-diff --git a/sys/conf/kern.mk b/sys/conf/kern.mk
-index f561f8a..5349b37 100644
---- a/sys/conf/kern.mk
-+++ b/sys/conf/kern.mk
-@@ -198,7 +198,7 @@ CFLAGS+=    -fstack-protector
- # but critical for these newer versions.
- #
- .if ${CFLAGS:M-g} != "" && ${CFLAGS:M-gdwarf*} == ""
--CFLAGS+=       -gdwarf-2
-+CFLAGS+=       -gdwarf-4 -ggdb3
- .endif
- 
- CFLAGS+= ${CWARNFLAGS} ${CWARNFLAGS.${.IMPSRC:T}}
-```
-One can invoke the kgdb from ports as follows:
-
-`kgdb711 /boot/kernel/kernel /var/crash/vmcore.last`
-
-
 ***
 
 
