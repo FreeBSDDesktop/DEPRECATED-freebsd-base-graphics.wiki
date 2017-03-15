@@ -4,7 +4,7 @@
 #### Background
 This wiki will walk you through enabling newer Intel i915 based GPU's on FreeBSD.  This code is currently a fork of FreeBSD-CURRENT and has brought Linux KBI compatibility inline with the current Linux-4.7 Kernel.  Support for Haswell and newer Intel supports is working, and bug reports and testing are highly encouraged.
 
-There are multiple branches in this repository under active development.  While the drm-next branch tracks upstream, it is not guaranteed to work at any point in time, as such Intel GPU users should track the _drm-next-4.7_ branch.  This guide covers getting the source-code and building it on your system.
+There are multiple branches in this repository under active development.  While the drm-next branch tracks upstream, it is not guaranteed to work at any point in time, as such Intel GPU users should track the _drm-next_ branch.  This guide covers getting the source-code and building it on your system.
 
 Once your system is able to load the updated i915kms.ko you will need an updated Xorg server and set of drivers.  This guide also explains configuring your local system to install these updated packages, or build them yourself locally.
 
@@ -12,30 +12,30 @@ Once your system is able to load the updated i915kms.ko you will need an updated
 
 ### Building Kernel From Scratch
 
-The drm-next-4.7 branch contains updates to support Linux-4.7 Kernel ABI calls, and as such allows us to import the latest Intel supplied Linux graphics drivers.  To make this happen you'll need to build and install an updated kernel as well as world.
+The drm-next branch contains updates to support Linux-4.7 Kernel ABI calls, and as such allows us to import the latest Intel supplied Linux graphics drivers.  To make this happen you'll need to build and install an updated kernel as well as world.
 
-First, you will need to clone the drm-next-4.7 branch from the freebsd-base-graphics [repo](https://github.com/FreeBSDDesktop/freebsd-base-graphics) like so:  
+First, you will need to clone the drm-next branch from the freebsd-base-graphics [repo](https://github.com/FreeBSDDesktop/freebsd-base-graphics) like so:  
 
-`    git clone https://github.com/FreeBSDDesktop/freebsd-base-graphics.git -b drm-next-4.7`
+`    git clone https://github.com/FreeBSDDesktop/freebsd-base-graphics.git -b drm-next`
 
 
 You can follow the instructions in the Handbook located [here](https://www.freebsd.org/doc/handbook/makeworld.html) for building and installing your new world and kernel.  A brief example may look like:
 
 ```
-cd <path to drm-next-4.7 checkout>
+cd <path to drm-next checkout>
 make -j<ncpus> buildworld -s
 make -j<ncpus> buildkernel -s
 sudo make -j<ncpus> installkernel -s
-sudo mergemaster -p -m <path to drm-next-4.7 checkout>
+sudo mergemaster -p -m <path to drm-next checkout>
 sudo make installworld -s
-sudo mergemaster -m <path to drm-next-4.7 checkout>
+sudo mergemaster -m <path to drm-next checkout>
 ```
 
 ***
 
 ### Loading Kernel Module
 
-After building and installing the kernel from the drm-next-4.7 repository the module can be loaded in multiple ways.  After X has been installed you can run "starx" and Xorg will take care of loading the i915kms.ko.  Alternatively you can append the following to rc.conf:
+After building and installing the kernel from the drm-next repository the module can be loaded in multiple ways.  After X has been installed you can run "starx" and Xorg will take care of loading the i915kms.ko.  Alternatively you can append the following to rc.conf:
 
 ```
 kld_list="i915kms"
