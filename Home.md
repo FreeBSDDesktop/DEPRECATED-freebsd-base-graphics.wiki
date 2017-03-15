@@ -22,6 +22,7 @@ First, you will need to clone the drm-next branch from the freebsd-base-graphics
 You can follow the instructions in the Handbook located [here](https://www.freebsd.org/doc/handbook/makeworld.html) for building and installing your new world and kernel.  A brief example may look like:
 
 ```
+pkg install llvm40
 cd <path to drm-next checkout>
 make -j<ncpus> buildworld -s
 make -j<ncpus> buildkernel -s
