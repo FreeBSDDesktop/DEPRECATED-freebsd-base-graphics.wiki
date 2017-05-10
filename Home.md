@@ -83,6 +83,24 @@ Alternatively you can build from source using the code in the xserver-next branc
 
 `git clone https://github.com/freebsd/freebsd-ports-graphics -b xserver-next`
 
+Just a quick note For Dell Latitude E7270 master worked with "mate and slim":
+`git clone https://github.com/freebsd/freebsd-ports-graphics -b master`
+Then 
+`cd freebsd-ports-graphics/x11/xorg/ && make config`
+Select keyboard mouse and intel driver only and:
+`make deinstall && make install clean`
+Afterwards descend to "mate":
+`cd ../mate && make deinstall && make install clean`
+Install slim from packages: 
+`pkg install slim`
+Add to "rc.conf":
+`dbus_enable="YES"`
+`hald_enable="YES"`
+`moused_enable="YES"`
+`slim_enable="YES"`
+Add to user .xinitrc and reboot:
+`echo "exec mate-session" >> ~/.xinitrc`
+
 You will need to build xorg-server and all the corresponding dependencies. The xorg-server ABI has changed so all xf86-* ports need to be rebuilt.
 
 It's probably easiest using poudriere to build packages from these once and then install them on all of your systems. The use of poudriere is beyond the scope of a wiki for graphics drivers.  Having said that, configuring poudriere like so should enable you to build against the appropriate branch:
