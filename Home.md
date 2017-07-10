@@ -6,7 +6,7 @@ This wiki will walk you through enabling newer Intel i915 based GPU's on FreeBSD
 
 There are multiple branches in this repository under active development.  While the drm-next branch tracks upstream, it is not guaranteed to work at any point in time, as such Intel GPU users should track the _drm-next_ branch.  This guide covers getting the source-code and building it on your system.
 
-Once your system is able to load the updated i915kms.ko you will need an updated Xorg server and set of drivers.  This guide also explains configuring your local system to install these updated packages, or build them yourself locally.
+Once your system is able to load the updated i915kms.ko you can install Xorg and any other applications using the default upstream 12-CURRENT pkg repository.
 
 ***
 
@@ -50,75 +50,11 @@ Another critical step is to add your local user to the video group, this will al
 ### Installing Required Userland Components
 
 
-The 2.21.15 xf86-video-intel from ports dates back to Haswell and will not support full acceleration on Broadwell and Skylake processors.
-
-On newer hardware you will want to install a newer ddx and Xorg. You have two options to fulfill these requirements, prebuilt binary packages or locally build packages from source.
-
-#### Using Binary Packages
-
-There is a pkg repository available at the following co-ordinates which has prebuilt binaries of the Xorg code that is suitable for the drm-next-4.7 branch:
+The upstream FreeBSD 12-CURRENT pkg repository contains recent enough Xorg drivers that we no longer need to build patched versions of Xorg and friends.  The updated packages also allow us to run a fully accelerated X without having to manually configure xorg.conf itself.  Here we install Xorg and launch twm to verify things are working as expected:
 
 ```
-FreeBSD-ports: {
-  url: "http://www.bsddesktop.com/images/120amd64-ports-graphics-xserver-mesa-next/"
-  enabled: yes
-}
+$ pkg install xorg xorg-server
+$ startx
 ```
 
-Disable the existing pkg repository located in /etc/pkg/FreeBSD.conf and place the above snippet here:
-
-`/usr/local/etc/pkg/repos/FreeBSD-ports.conf`
-
-Next you could install XFCE4, for example, by executing the following command:
-
-```
-$ pkg install -r FreeBSD-ports xorg xf86-video-intel xfce
-```
-
-This should install all of the needed Xorg and XFCE packages as well as the updated Intel driver for Xorg, allowing you to use the new i915kms kernel driver.
-
-#### Building From Source
-
-Alternatively you can build from source using the code in the xserver-next branch located in the freebsd ports graphics repo here:
-
-`git clone https://github.com/freebsd/freebsd-ports-graphics -b xserver-next`
-
-You will need to build xorg-server and all the corresponding dependencies. The xorg-server ABI has changed so all xf86-* ports need to be rebuilt.
-
-It's probably easiest using poudriere to build packages from these once and then install them on all of your systems. The use of poudriere is beyond the scope of a wiki for graphics drivers.  Having said that, configuring poudriere like so should enable you to build against the appropriate branch:
-
-1) set "GIT_URL=git://github.com/freebsd/freebsd-ports-graphics" in poudriere.conf
-
-2) issue this poudriere command to checkout the appropriate branch: "poudriere ports -c -m git -B xserver-next -p xserver-next"
-
-
-Just a quick note For Dell Latitude E7270 master worked with "mate and slim":
-
-`git clone https://github.com/freebsd/freebsd-ports-graphics -b master`
-
-Then 
-
-`cd freebsd-ports-graphics/x11/xorg/ && make config`
-
-Select keyboard mouse and intel driver only and:
-
-`make deinstall && make install clean`
-
-Afterwards descend to "mate":
-
-`cd ../mate && make deinstall && make install clean`
-
-Install slim from packages: 
-
-`pkg install slim`
-
-Add to "rc.conf":
-
-`dbus_enable="YES"
- hald_enable="YES"
- moused_enable="YES"
- slim_enable="YES"`
-
-Add to user .xinitrc and reboot:
-
-`echo "exec mate-session" >> ~/.xinitrc`
+YMMV for the above, but the basic gist is that there are no special steps required to run X with the drm-next world installed.  X should detect the i915 GPU and load it's "modesetting" driver, which offers good acceleration support as well as stability.
