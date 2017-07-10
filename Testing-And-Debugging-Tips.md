@@ -7,6 +7,7 @@ After you have successfully gotten your system up and running using the code in 
 
 
 ### Testing i915kms Driver Using a Pre-Built Image
+_While these images still exist the best way to test the updated i915 code is to compile your own world against a 12-CURRENT snapshot.  This is preserved for reference._
 As of now a majority of the work being done for FreeBSDDesktop is to bring the linuxkbi compatibility layer in sync with more recent Linux kernels (currently 4.4.6).  The i915kms graphics driver is being used to push this effort.  Matt Macy has made disk images available that are suitable for testing this work at the following URL:
 
 [http://www.bsddesktop.com/images/](http://www.bsddesktop.com/images/)
