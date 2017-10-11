@@ -9,6 +9,8 @@ This instructions and work contained in this Wiki has been supplanted by the cre
 ```$ sudo pkg install drm-next-kmod```
 3. Be sure to read the message that will be displayed after installation succeeds closely.
 
+It is also suggested that you do **not** install the xf86-video-intel port/pkg.  While it will work, the upstream Xorg team is putting their efforts behind the modesetting Xorg driver and Glamor for GL acceleration.  As such it is most likely any bugs encountered in Xorg will be patched first in the modesetting codebase.  _The modesetting driver is installed by default via the xorg-server port/pkg._
+
 If you would like more information on debugging, testing or hacking on the drm-next code please read on.
 
 
