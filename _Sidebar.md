@@ -1,5 +1,5 @@
 - [Front Page](https://github.com/FreeBSDDesktop/freebsd-base-graphics/wiki)
-    + [Background] (https://github.com/FreeBSDDesktop/freebsd-base-graphics/wiki#background)
+    + [Background](https://github.com/FreeBSDDesktop/freebsd-base-graphics/wiki#background)
     + [Building Kernel From Scratch](https://github.com/FreeBSDDesktop/freebsd-base-graphics/wiki#building-kernel-from-scratch)
     + [Loading Module and Accessing Devices](https://github.com/FreeBSDDesktop/freebsd-base-graphics/wiki#loading-kernel-module)
     + [Installing Required Userland Components](https://github.com/FreeBSDDesktop/freebsd-base-graphics/wiki#installing-required-userland-components)
