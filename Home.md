@@ -1,5 +1,18 @@
 # Welcome to FreeBSD Desktop
-### Providing better kernel support for desktop users
+#### _Providing better kernel support for desktop users_
+
+## Deprecation Notice
+This instructions and work contained in this Wiki has been supplanted by the creation and import of the "drm-next-kmod" port and package.  And while this repository will remain active for future drm-next development, it is recommended that users instead use the port/pkg.  Briefly the instructions for this are:
+
+1. Ensure you have a recent (i.e. a checkout post 09/2017) 12-CURRENT image installed on your system.
+2. Install either the graphics/drm-next-kmod port **or** the official pre-built package.  To install the package one could do the following:
+```$ sudo pkg install drm-next-kmod```
+3. Be sure to read the message that will be displayed after installation succeeds closely.
+
+If you would like more information on debugging, testing or hacking on the drm-next code please read on.
+
+
+***
 
 ### Background
 This wiki will walk you through enabling newer Intel i915 based GPU's on FreeBSD.  This code is currently a fork of FreeBSD-CURRENT and has brought Linux KBI compatibility inline with the current Linux-4.7 Kernel.  Support for Haswell and newer Intel supports is working, and bug reports and testing are highly encouraged.
